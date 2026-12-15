@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1b2250">
-<title>小月亮摇篮曲 · 睡吧睡吧</title>
+<title>小月亮 · 助眠曲</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden}
@@ -19,39 +19,45 @@
   @keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.95;transform:scale(1.15)}}
   .cloud{position:absolute;background:rgba(255,255,255,.10);border-radius:999px;filter:blur(2px);animation:drift linear infinite}
   @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+  .rain{position:absolute;top:-12vh;width:1px;height:12vh;background:linear-gradient(180deg,rgba(200,220,255,0),rgba(200,220,255,.55));animation:fall linear infinite;display:none}
+  body.raining .rain{display:block}
+  @keyframes fall{to{transform:translateY(125vh)}}
 
-  .moon{position:absolute;left:50%;top:calc(14% + env(safe-area-inset-top));transform:translateX(-50%);width:min(62vw,300px);animation:breathe 5s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-9px)}}
+  .moon{position:absolute;left:50%;top:calc(9% + env(safe-area-inset-top));transform:translateX(-50%);width:min(50vw,240px);animation:breathe 5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
   .moon svg{width:100%;height:auto;display:block}
-  .z{position:absolute;left:78%;top:4%;font-weight:700;color:#ffe9a3;animation:zz 3s ease-in-out infinite}
-  .z:nth-child(2){left:88%;top:-6%;font-size:14px;animation-delay:1s}
-  .z:nth-child(3){left:96%;top:-18%;font-size:11px;animation-delay:2s}
+  .z{position:absolute;left:80%;top:2%;font-weight:700;color:#ffe9a3;animation:zz 3s ease-in-out infinite}
+  .z:nth-child(2){left:90%;top:-8%;font-size:14px;animation-delay:1s}
+  .z:nth-child(3){left:98%;top:-20%;font-size:11px;animation-delay:2s}
   @keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.6)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-14px) scale(1.1)}}
 
-  .panel{position:absolute;left:50%;bottom:calc(5% + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);text-align:center}
-  h1{font-size:22px;margin:0 0 6px;letter-spacing:2px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-  .sub{font-size:14px;opacity:.85;margin-bottom:22px}
+  .panel{position:absolute;left:50%;bottom:calc(3% + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,440px);text-align:center}
+  h1{font-size:21px;margin:0 0 4px;letter-spacing:2px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .sub{font-size:13px;opacity:.85;margin-bottom:12px}
   .big{
-    width:108px;height:108px;border-radius:50%;border:none;cursor:pointer;color:#fff7d6;font-size:46px;line-height:1;
+    width:92px;height:92px;border-radius:50%;border:none;cursor:pointer;color:#fff7d6;font-size:40px;line-height:1;
     background:radial-gradient(circle at 35% 30%,#ffe9a3,#f7b26b 55%,#d97b7b);
-    box-shadow:0 0 0 10px rgba(255,226,150,.14),0 10px 30px rgba(0,0,0,.35),inset 0 -6px 14px rgba(0,0,0,.15);
+    box-shadow:0 0 0 9px rgba(255,226,150,.14),0 10px 30px rgba(0,0,0,.35),inset 0 -6px 14px rgba(0,0,0,.15);
     transition:transform .15s;touch-action:manipulation;
   }
   .big:active{transform:scale(.94)}
   .big.on{animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(255,226,150,.14),0 10px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 26px rgba(255,226,150,.05),0 0 50px rgba(255,200,120,.45)}}
-  .hint{margin-top:14px;font-size:14px;color:#ffe9a3;min-height:20px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 9px rgba(255,226,150,.14),0 10px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 24px rgba(255,226,150,.05),0 0 46px rgba(255,200,120,.45)}}
+  .hint{margin-top:10px;font-size:13px;color:#ffe9a3;min-height:18px}
 
-  .ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:14px}
+  .rows{margin-top:12px}
+  .row{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .lab{font-size:12px;opacity:.7;width:36px;text-align:right;flex:none}
   .chip{
-    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;
-    padding:8px 14px;cursor:pointer;font-size:14px;line-height:1.2;touch-action:manipulation;transition:.2s;font-family:inherit;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;
+    padding:7px 12px;cursor:pointer;font-size:13px;line-height:1.2;touch-action:manipulation;transition:.2s;font-family:inherit;
   }
   .chip.on{background:#ffe9a3;color:#3a2a5e;border-color:#ffe9a3;font-weight:600}
-  .vol{display:flex;align-items:center;gap:6px}
-  input[type=range]{width:110px;accent-color:#ffe9a3;height:24px}
-  .foot{margin-top:16px;font-size:12px;opacity:.55;line-height:1.6}
-  .toast{position:absolute;left:50%;top:calc(10% + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,20,40,.85);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+  .vol{display:flex;align-items:center;gap:6px;font-size:13px}
+  input[type=range]{width:96px;accent-color:#ffe9a3;height:24px}
+  .foot{margin-top:10px;font-size:11px;opacity:.6;line-height:1.5}
+  .toast{position:absolute;left:50%;top:calc(6% + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,20,40,.88);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:5}
   .toast.show{opacity:1}
 </style>
 </head>
@@ -69,7 +75,6 @@
     <circle cx="70" cy="75" r="9" fill="#e9b85f" opacity=".5"/>
     <circle cx="125" cy="140" r="6" fill="#e9b85f" opacity=".45"/>
     <circle cx="140" cy="60" r="4" fill="#e9b85f" opacity=".4"/>
-    <!-- 小猫 -->
     <g>
       <path d="M92 140 q-8 -4 -6 -12 q2 -6 8 -3" fill="none" stroke="#5a4a7a" stroke-width="4" stroke-linecap="round"/>
       <ellipse cx="110" cy="132" rx="26" ry="15" fill="#fff"/>
@@ -88,157 +93,286 @@
 <div class="toast" id="toast"></div>
 
 <div class="panel">
-  <h1>🌙 小月亮摇篮曲</h1>
-  <div class="sub">放下心事，交给月亮</div>
-  <button class="big" id="btn" aria-label="播放摇篮曲">▶</button>
+  <h1>🌙 小月亮助眠曲</h1>
+  <div class="sub">选一首曲子，配一种自然声，放心睡</div>
+  <button class="big" id="btn" aria-label="播放">▶</button>
   <div class="hint" id="hint">轻点一下，就开始啦</div>
+  <div class="rows">
+    <div class="row"><span class="lab">曲子</span><span id="mel"></span></div>
+    <div class="row"><span class="lab">自然声</span><span id="nat"></span></div>
+  </div>
   <div class="ctl">
     <span class="vol">🔊<input id="vol" type="range" min="0" max="100" value="70" aria-label="音量"></span>
-    <button class="chip" id="rain">🌧 细雨声</button>
-    <button class="chip on" id="timer">⏱ 30分钟</button>
+    <button class="chip" id="timer">⏱ 30分钟</button>
   </div>
-  <div class="foot" id="foot">到点会自己轻轻停下，你可以安心睡</div>
+  <div class="foot" id="foot">到点会自己轻轻停下 · 锁屏或切走后可能暂停</div>
 </div>
 
 <script>
-window.__VER='1.0';
+window.__VER='2.0';
 (function(){
-  /* ---------- 背景星星与云 ---------- */
+  /* ---------- 背景 ---------- */
   var sky=document.getElementById('sky'),i,h='';
   for(i=0;i<70;i++){var s=2+Math.random()*4;
     h+='<span class="star" style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*60)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+(Math.random()*3)+'s;animation-duration:'+(2.5+Math.random()*3)+'s"></span>';}
   for(i=0;i<4;i++){var w=120+Math.random()*160,d=60+Math.random()*60;
     h+='<span class="cloud" style="width:'+w+'px;height:'+(w*.32)+'px;top:'+(8+i*12)+'%;animation-duration:'+d+'s;animation-delay:-'+(Math.random()*d)+'s"></span>';}
+  for(i=0;i<36;i++)h+='<span class="rain" style="left:'+(Math.random()*100)+'vw;animation-duration:'+(0.7+Math.random()*.7)+'s;animation-delay:-'+(Math.random()*2)+'s"></span>';
   sky.innerHTML=h;
 
-  /* ---------- 勃拉姆斯摇篮曲（公版名曲）---------- */
-  // [拍位置(以拍为单位,弱起从-1), MIDI音高, 时值(拍)]
-  var f1=[[ -1,64,.5],[-.5,64,.5],[0,67,1.5],[1.5,67,.5],
-    [3,64,.5],[3.5,64,1],[4.5,67,.5],
-    [6,67,.5],[6.5,71,1],[7.5,74,.5],
-    [9,72,1.5],[10.5,71,.5],
-    [12,69,1.5],[13.5,65,.5],
-    [15,65,.5],[15.5,67,1],[16.5,71,.5],
-    [18,69,1.5],[19.5,67,.5],
-    [21,65,1.5],[22.5,69,.5],
-    [24,72,.5],[24.5,69,1],[25.5,65,.5],
-    [27,69,1.5],[28.5,67,.5],
-    [30,65,1.5],[31.5,64,.5],
-    [33,62,1.5],[34.5,64,.5],
-    [36,60,3]];
-  var f2=f1.slice(0,28).concat([[27,74,1.5],[28.5,72,.5],[30,72,3]]);
-  // 每小节(3拍)低音与和弦：[根音, 和弦音]
-  var CH={C:[48,[60,64,67]],F:[41,[60,65,69]],Dm:[50,[62,65,69]],G:[43,[62,67,71]],G7:[43,[62,65,71]]};
-  var prog=['C','G','G7','G7','C','C','F','F','C','C','F','F','G7','C'];
-  var prog2=prog.slice(); prog2[9]='Dm'; prog2[10]='G7'; prog2[11]='G7'; prog2[12]='C'; prog2[13]='C';
-  var BEAT=60/66, BAR=3*BEAT;
+  /* ---------- 乐谱：[拍位置, MIDI音高, 时值(拍)] ---------- */
+  var CH={C:[48,[60,64,67]],F:[41,[60,65,69]],Dm:[50,[62,65,69]],G:[43,[62,67,71]],G7:[43,[62,65,71]],
+    Bb:[46,[58,62,65]],Cm:[36,[60,63,67]],Ab:[32,[60,63,68]],Eb:[39,[58,63,67]],Fm:[41,[56,60,65]],Gm:[43,[58,62,67]]};
+  var lullA=[[0,64,.5],[.5,64,.5],[1,67,1.5],[2.5,67,.5],
+    [4,64,.5],[4.5,64,1],[5.5,67,.5],
+    [7,67,.5],[7.5,71,1],[8.5,74,.5],
+    [10,72,1.5],[11.5,71,.5],
+    [13,69,1.5],[14.5,65,.5],
+    [16,65,.5],[16.5,67,1],[17.5,71,.5],
+    [19,69,1.5],[20.5,67,.5],
+    [22,65,1.5],[23.5,69,.5],
+    [25,72,.5],[25.5,69,1],[26.5,65,.5]];
+  var lull1=lullA.concat([[28,69,1.5],[29.5,67,.5],[31,65,1.5],[32.5,64,.5],[34,62,1.5],[35.5,64,.5],[37,60,3]]);
+  var lull2=lullA.concat([[28,74,1.5],[29.5,72,.5],[31,72,3]]);
+  var star=[[0,69,1],[1,72,1],[2,69,1],[3,65,2],[5,67,1],[6,69,1],[7,70,1],[8,69,1],[9,67,3],
+    [12,72,1],[13,69,1],[14,65,1],[15,62,2],[17,65,1],[18,67,1],[19,69,1],[20,67,1],[21,65,3],
+    [24,69,1],[25,72,1],[26,77,1],[27,74,2],[29,72,1],[30,70,1],[31,69,1],[32,67,1],[33,69,3],
+    [36,74,1],[37,72,1],[38,70,1],[39,72,2],[41,67,1],[42,69,3],[45,65,3]];
+  var moon=[[0,67,2],[2,63,1],[3,60,1],[4,68,1.5],[5.5,67,.5],[6,65,2],[8,70,2],[10,67,1],[11,63,1],[12,65,3],[16,67,2],[18,72,1],[19,75,1],
+    [20,72,1.5],[21.5,70,.5],[22,68,2],[24,67,1],[25,68,1],[26,70,1],[27,72,1],[28,71,3],[31,62,1],
+    [32,75,2],[34,72,1],[35,67,1],[36,68,2],[38,65,2],[40,68,1],[41,70,1],[42,72,1],[43,75,1],[44,75,3],[47,74,1],
+    [48,72,2],[50,71,1],[51,67,1],[52,65,2],[54,62,2],[56,63,3],[59,67,1],[60,60,4]];
+  var TR={
+    lullaby:{n:'🌙 摇篮曲',d:'勃拉姆斯摇篮曲 · 音乐盒',bpm:64,bpb:3,inst:'box',acc:'waltz',gap:4.5,base:.5,
+      notes:[lull1,lull2],chords:['C G G7 C F Dm C G7 C F G7 C'.split(' '),'C G G7 C F Dm C G7 C F C C'.split(' ')]},
+    star:{n:'⭐ 星夜八音盒',d:'原创 · 八音盒与竖琴',bpm:70,bpb:3,inst:'glock',acc:'arp',gap:3,base:.42,
+      notes:[star],chords:['F Dm Bb C F Dm Gm C F Bb C Dm Bb C F F'.split(' ')]},
+    moon:{n:'🌕 月光小夜曲',d:'原创 · 慢钢琴',bpm:54,bpb:4,inst:'piano',acc:'slow',gap:3,base:.5,
+      notes:[moon],chords:['Cm Ab Eb Bb Cm Ab Bb G Cm Fm Ab Eb Cm G Cm Cm'.split(' ')]}
+  };
+  var NA={
+    rain:{n:'🌧 细雨',d:'屋檐下的细雨'},
+    waves:{n:'🌊 海浪',d:'远处慢慢的海浪'},
+    stream:{n:'💧 溪流',d:'山间小溪'}
+  };
 
   /* ---------- 音频 ---------- */
-  var ctx=null,master,reverb,vol=.7,rainOn=false,rainNode=null;
-  var playing=false,timerId=null,t0=0,phraseIdx=0,nextTime=0,evIdx=0;
-  var cur=null,tourDur=0;
-  var btn=document.getElementById('btn'),hint=document.getElementById('hint'),toast=document.getElementById('toast'),tid;
-  function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tid);tid=setTimeout(function(){toast.classList.remove('show')},2200);}
+  var ctx=null,mix,revIn,analyser,vol=.7,playing=false,selM='lullaby',selN=null,mem={},nat={},stopAt=null;
+  var btn=document.getElementById('btn'),hint=document.getElementById('hint'),toastEl=document.getElementById('toast'),tid;
+  var $=function(id){return document.getElementById(id);};
+  function say(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tid);tid=setTimeout(function(){toastEl.classList.remove('show');},2200);}
 
   function init(){
     if(ctx)return;
     var AC=window.AudioContext||window.webkitAudioContext; ctx=new AC();
-    master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
-    // 柔和混响（只生成脉冲响应，兼容 Safari）
-    var len=ctx.sampleRate*2.2,ir=ctx.createBuffer(2,len,ctx.sampleRate),c,j;
-    for(c=0;c<2;c++){var d=ir.getChannelData(c);for(j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,2.6);}
-    reverb=ctx.createConvolver(); reverb.buffer=ir;
-    var wet=ctx.createGain(); wet.gain.value=.35; reverb.connect(wet); wet.connect(master);
+    var sr=ctx.sampleRate;
+    mix=ctx.createGain(); mix.gain.value=0;
+    var comp=ctx.createDynamicsCompressor();
+    try{comp.threshold.value=-20;comp.knee.value=20;comp.ratio.value=6;comp.attack.value=.01;comp.release.value=.4;}catch(e){}
+    analyser=ctx.createAnalyser(); analyser.fftSize=2048;
+    mix.connect(comp); comp.connect(analyser); analyser.connect(ctx.destination);
+    // 混响：脉冲响应先做低通，声音更"软"、更长
+    var len=Math.floor(sr*3.2),ir=ctx.createBuffer(2,len,sr),c,j;
+    for(c=0;c<2;c++){var d=ir.getChannelData(c),lp=0;
+      for(j=0;j<len;j++){lp+=.12*((Math.random()*2-1)-lp);d[j]=lp*Math.pow(1-j/len,2.2)*2.2;}}
+    var conv=ctx.createConvolver(); conv.buffer=ir;
+    revIn=ctx.createGain(); revIn.gain.value=1; revIn.connect(conv);
+    var wet=ctx.createGain(); wet.gain.value=.9; conv.connect(wet); wet.connect(mix);
   }
   function mtof(m){return 440*Math.pow(2,(m-69)/12);}
-  // 音乐盒音色
-  function box(t,midi,g,dur){
-    var f=mtof(midi),node;
-    [[1,1],[2,.28],[3,.12]].forEach(function(p,k){
-      node=ctx.createOscillator(); node.type='sine'; node.frequency.value=f*p[0];
-      var gn=ctx.createGain(); gn.gain.setValueAtTime(0,t);
-      gn.gain.linearRampToValueAtTime(g*p[1],t+.012);
-      gn.gain.exponentialRampToValueAtTime(.0001,t+dur*(k?.6:1));
-      node.connect(gn); gn.connect(reverb); gn.connect(master);
-      node.start(t); node.stop(t+dur+.1);
-    });
-  }
-  // 柔和的垫音（低音）
-  function pad(t,midi,dur){
-    var node=ctx.createOscillator(); node.type='triangle'; node.frequency.value=mtof(midi);
-    var gn=ctx.createGain(); gn.gain.setValueAtTime(0,t);
-    gn.gain.linearRampToValueAtTime(.16,t+.08);
-    gn.gain.setValueAtTime(.16,t+dur*.7); gn.gain.linearRampToValueAtTime(0,t+dur);
-    node.connect(gn); gn.connect(reverb); gn.connect(master); node.start(t); node.stop(t+dur+.05);
-  }
+  function busTo(g,send){ g.connect(mix); var s=ctx.createGain(); s.gain.value=send; g.connect(s); s.connect(revIn); }
+  function panner(p){ if(ctx.createStereoPanner){var n=ctx.createStereoPanner(); n.pan.value=p; return n;} return ctx.createGain(); }
 
-  // 排一段乐句：从时间 t 开始，返回结束时间
-  function schedPhrase(t,notes,prog_){
-    var end=t;
-    notes.forEach(function(n){
-      var nt=t+n[0]*BEAT;
-      box(nt,n[1],.55,Math.max(2.4,n[2]*BEAT*1.4)); if(nt>end)end=nt;
+  /* 乐器：泛音叠加 + 音高相关的衰减 + 轻微失谐 */
+  var INS={
+    box:  {p:[[1,1],[2,.3],[3,.1],[4,.05]],dec:2.6,atk:.004,det:.0004,hi:false},
+    glock:{p:[[1,1],[2.76,.22],[5.4,.07]],dec:3.2,atk:.003,det:.0006,hi:true},
+    piano:{p:[[1,1],[2,.45],[3,.2],[4,.09],[5,.04]],dec:5.5,atk:.01,det:.0009,hi:false},
+    harp: {p:[[1,1],[2,.35],[3,.14]],dec:1.9,atk:.003,det:.0005,hi:false}
+  };
+  function voice(out,t,midi,vel,inst,pan){
+    var I=INS[inst],f=mtof(midi),pn=panner(pan||0); pn.connect(out);
+    var bright=I.hi?1:Math.min(1,Math.max(.35,(84-midi)/30)); // 高音亮、低音闷
+    I.p.forEach(function(pp,k){
+      var fr=f*pp[0]*(1+(k===0?I.det:0)),g=vel*pp[1]*(k?bright:1);
+      var o=ctx.createOscillator(); o.type='sine'; o.frequency.value=fr;
+      var gn=ctx.createGain(),dec=Math.max(.5,I.dec*(70/Math.max(48,midi))*.9)/(1+k*.8);
+      gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(g,t+I.atk);
+      gn.gain.exponentialRampToValueAtTime(g*.3,t+dec*.35);
+      gn.gain.exponentialRampToValueAtTime(.0001,t+dec);
+      o.connect(gn); gn.connect(pn); o.start(t); o.stop(t+dec+.05);
     });
-    var bars=Math.ceil((notes[notes.length-1][0]+notes[notes.length-1][2])/3);
-    for(var b=0;b<bars;b++){
-      var ch=CH[prog_[Math.min(b,prog_.length-1)]],bt=t+b*BAR;
-      pad(bt,ch[0],BAR*.95);
-      // 华尔兹式轻柔的伴奏：第2拍、第3拍各一个和弦音
-      box(bt+BEAT,ch[1][1],.10,1.2);
-      box(bt+2*BEAT,ch[1][2],.09,1.2);
-      box(bt+2*BEAT,ch[1][0],.07,1.2);
+    if(inst==='piano'){ // 第二支轻微失谐的弦，增加厚度
+      var o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=f*(1-I.det*2);
+      var g2=ctx.createGain(); g2.gain.setValueAtTime(0,t); g2.gain.linearRampToValueAtTime(vel*.5,t+.012);
+      g2.gain.exponentialRampToValueAtTime(.0001,t+INS.piano.dec); o2.connect(g2); g2.connect(pn); o2.start(t); o2.stop(t+INS.piano.dec+.05);
     }
-    return t+bars*BAR;
   }
-  // 简易调度：每次排一整段，排完再排下一段
-  function loop(){
-    if(!playing)return;
-    var end=schedPhrase(nextTime,phraseIdx%2?f2:f1,phraseIdx%2?prog2:prog);
-    phraseIdx++;
-    nextTime=end+BAR*1.5; // 段落间留白
-    timerId=setTimeout(loop,Math.max(200,(end-ctx.currentTime)*1000));
+  function pad(out,t,midi,dur,g){
+    var o=ctx.createOscillator(); o.type='sine'; o.frequency.value=mtof(midi);
+    var o2=ctx.createOscillator(); o2.type='triangle'; o2.frequency.value=mtof(midi); o2.detune.value=6;
+    var gn=ctx.createGain(); gn.gain.setValueAtTime(0,t);
+    gn.gain.linearRampToValueAtTime(g,t+.5); gn.gain.setValueAtTime(g,t+dur*.6); gn.gain.linearRampToValueAtTime(0,t+dur);
+    var g2=ctx.createGain(); g2.gain.value=.35; o.connect(gn); o2.connect(g2); g2.connect(gn); gn.connect(out);
+    o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
   }
-  function startRain(){
-    var len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),lp=0;
-    for(var j=0;j<len;j++){lp=lp*.985+(Math.random()*2-1)*.015; d[j]=lp*3;}
-    var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
-    var g=ctx.createGain(); g.gain.value=rainOn?.5:0; src.connect(g); g.connect(master); src.start();
-    rainNode={src:src,g:g};
-  }
-  function setRain(on){rainOn=on; document.getElementById('rain').classList.toggle('on',on); if(rainNode)rainNode.g.gain.setTargetAtTime(on?.5:0,ctx.currentTime,.4);}
-  function fade(v,sec){ if(master) master.gain.setTargetAtTime(v*vol,ctx.currentTime,sec/3); }
+  var rnd=function(a,b){return a+Math.random()*(b-a);};
 
-  var stopAt=null;
+  /* 曲子调度 */
+  function startMelody(key){
+    if(!key)return null;
+    var tr=TR[key],g=ctx.createGain(); g.gain.value=0; busTo(g,key==='moon'?.55:.8);
+    var BEAT=60/tr.bpm,BAR=BEAT*tr.bpb,ph=0,t=ctx.currentTime+.2,H={timer:null};
+    var total=tr.notes[0][tr.notes[0].length-1][0]+tr.notes[0][tr.notes[0].length-1][2];
+    var last=tr.notes[0][tr.notes[0].length-1][0];
+    g.gain.setTargetAtTime(1,ctx.currentTime,.6);
+    function piece(){
+      var notes=tr.notes[ph%tr.notes.length],ch=tr.chords[ph%tr.chords.length],bars=ch.length;
+      notes.forEach(function(n){
+        var pos=n[0]/total,tt=t+n[0]*BEAT+(Math.random()-.5)*.018;
+        if(pos>.86)tt+=Math.pow(pos-.86,2)*total*BEAT*.5;             // 句尾渐慢
+        var v=tr.base*(.84+.16*(1-pos))*(n[0]%tr.bpb<.01?1.12:1)*(1+(Math.random()-.5)*.08);
+        voice(g,tt,n[1],v,tr.inst,(n[1]-70)/40);
+      });
+      for(var b=0;b<bars;b++){
+        var c=CH[ch[b]],bt=t+b*BAR,tones=c[1];
+        if(tr.acc==='waltz'){
+          pad(g,bt,c[0],BAR*1.05,.15);
+          voice(g,bt+BEAT,tones[1],.09,'box',-.2); voice(g,bt+2*BEAT,tones[2],.08,'box',.2); voice(g,bt+2*BEAT+.03,tones[0],.06,'box',0);
+        }else if(tr.acc==='arp'){
+          pad(g,bt,c[0],BAR,.1);
+          [c[0]+12,tones[0],tones[1],tones[2],tones[1],tones[0]].forEach(function(m,k){
+            voice(g,bt+k*BAR/6,m,[.17,.11,.09,.11,.09,.07][k],'harp',(m-66)/30*.6);
+          });
+        }else{
+          pad(g,bt,c[0],BAR*1.02,.1);
+          voice(g,bt,c[0],.32,'piano',0);
+          voice(g,bt+BEAT,tones[1],.13,'piano',-.25); voice(g,bt+BEAT+.05,tones[2],.12,'piano',.25);
+          voice(g,bt+2.5*BEAT,tones[0],.1,'piano',0);
+        }
+        if(tr.acc!=='slow'&&Math.random()<.25)                                   // 偶尔的高音"星光"
+          voice(g,bt+BAR*rnd(.4,.8),Math.min(96,tones[Math.floor(Math.random()*3)]+24),.09,tr.inst,rnd(-.7,.7));
+      }
+      t+=bars*BAR+tr.gap*BEAT; ph++;
+      H.timer=setTimeout(piece,Math.max(300,(t-ctx.currentTime-3)*1000));
+    }
+    piece();
+    return {g:g,
+      kill:function(){clearTimeout(H.timer); g.gain.setTargetAtTime(0,ctx.currentTime,.35); setTimeout(function(){g.disconnect();},1500);}};
+  }
+
+  /* 自然声 */
+  function noiseBuf(sec,fn){
+    var sr=ctx.sampleRate,len=Math.floor(sr*sec),buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+    fn(d,len,sr);
+    var r=0; for(var j=0;j<len;j++)r+=d[j]*d[j]; var k=.2/Math.sqrt(r/len); for(j=0;j<len;j++)d[j]*=k; // 统一响度
+    var n=Math.floor(sr*.05); for(j=0;j<n;j++){var w=j/n; d[j]=d[j]*w+d[len-n+j]*(1-w);}               // 首尾平滑
+    return buf;
+  }
+  var bufs={};
+  function makeBuffers(){
+    if(bufs.rain)return;
+    var pink=function(){var b0=0,b1=0,b2=0;return function(){var w=Math.random()*2-1;b0=.997*b0+.029*w;b1=.985*b1+.032*w;b2=.95*b2+.048*w;return (b0+b1+b2+w*.05)*.25;};};
+    bufs.rain=noiseBuf(6,function(d,len){var p=pink(),lp=0;for(var j=0;j<len;j++){lp+=.3*(p()-lp);d[j]=lp;}});
+    bufs.waves=noiseBuf(12,function(d,len){var b=0,lp=0;for(var j=0;j<len;j++){var x=(b+.02*(Math.random()*2-1))/1.02;b=x;lp+=.08*(x*3.5-lp);d[j]=lp*5;}});
+    bufs.stream=noiseBuf(5,function(d,len){var p=pink(),a=0,b=0;for(var j=0;j<len;j++){var x=p();a+=.08*(x-a);b+=.5*(x-b);d[j]=(b-a)*4;}});
+  }
+  function loopSrc(buf,g,rate){var s=ctx.createBufferSource();s.buffer=buf;s.loop=true;if(rate)s.playbackRate.value=rate;s.connect(g);s.start();return s;}
+  function ping(out,t,f,g,dur,p){var o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*rnd(.6,.9),t+dur);
+    var gn=ctx.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.004);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    var pn=panner(p);o.connect(gn);gn.connect(pn);pn.connect(out);o.start(t);o.stop(t+dur+.02);}
+  function startNature(key){
+    if(!key)return null;
+    makeBuffers(); var g=ctx.createGain(); g.gain.value=0; busTo(g,key==='rain'?.25:.15);
+    var stuff=[],ss=[];
+    if(key==='rain'){
+      ss.push(loopSrc(bufs.rain,g),loopSrc(bufs.rain,g,1.13));
+      stuff.push(setInterval(function(){for(var k=0;k<3;k++)ping(g,ctx.currentTime+rnd(0,.3),rnd(1400,4200),rnd(.02,.06),rnd(.03,.07),rnd(-.8,.8));},250));
+    }else if(key==='waves'){
+      ss.push(loopSrc(bufs.waves,g),loopSrc(bufs.waves,g,.93));
+      var lfo=ctx.createOscillator(); lfo.type='sine'; lfo.frequency.value=.07; var lg=ctx.createGain(); lg.gain.value=.18;
+      lfo.connect(lg); lg.connect(g.gain); lfo.start(); stuff.push(lfo,lg);
+      stuff.push(setInterval(function(){for(var k=0;k<2;k++)ping(g,ctx.currentTime+rnd(0,.4),rnd(1800,5000),rnd(.008,.02),rnd(.05,.12),rnd(-.9,.9));},400));
+    }else{
+      ss.push(loopSrc(bufs.stream,g),loopSrc(bufs.stream,g,1.07));
+      stuff.push(setInterval(function(){for(var k=0;k<2;k++){var t=ctx.currentTime+rnd(0,.25),o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(rnd(500,900),t);o.frequency.exponentialRampToValueAtTime(rnd(1300,1900),t+.05);
+        var gn=ctx.createGain();gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(rnd(.015,.035),t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(gn);gn.connect(g);o.start(t);o.stop(t+.12);}},160));
+    }
+    g.gain.setTargetAtTime(key==='waves'?1.3:1,ctx.currentTime,.8);
+    return {g:g,stuff:stuff,
+      kill:function(){stuff.forEach(function(s){if(s.stop){try{s.stop();}catch(e){}s.disconnect();}else clearInterval(s);}); g.gain.setTargetAtTime(0,ctx.currentTime,.4); ss.forEach(function(x){try{x.stop();}catch(e){}}); setTimeout(function(){g.disconnect();},1600)}};
+  }
+
+  /* ---------- 状态 ---------- */
+  function active(){return selM||selN;}
+  function label(){
+    var a=[]; if(selM)a.push(TR[selM].n.replace(/^\S+\s*/,'')); if(selN)a.push(NA[selN].n.replace(/^\S+\s*/,''));
+    return a.join(' + ');
+  }
+  function render(){
+    hint.textContent=playing?('正在播放：'+label()):'轻点一下，就开始啦';
+    $('timer').textContent=timerIdx<2?('⏱ '+TIMES[timerIdx]+'分钟'):'⏱ 不限时';
+    document.body.classList.toggle('raining',playing&&selN==='rain');
+    document.body.classList.toggle('dim',playing);
+    btn.textContent=playing?'❚❚':'▶'; btn.classList.toggle('on',playing);
+    document.querySelectorAll('#mel .chip').forEach(function(c){c.classList.toggle('on',c.dataset.k===selM);});
+    document.querySelectorAll('#nat .chip').forEach(function(c){c.classList.toggle('on',c.dataset.k===selN);});
+  }
+  function fade(v,sec){ if(mix)mix.gain.setTargetAtTime(v*vol*.6,ctx.currentTime,sec/3); }
+  function save(){ try{localStorage.setItem('yl_sel',JSON.stringify([selM,selN,timerIdx]));}catch(e){} }
+
+  function apply(){ // 按当前选择启停各路声音（播放中即时切换，带淡入淡出）
+    if(!ctx)return;
+    if(playing){
+      if(selM&&(!mem.m||mem.m.key!==selM)){ if(mem.m)mem.m.o.kill(); mem.m={key:selM,o:startMelody(selM)}; }
+      if(!selM&&mem.m){mem.m.o.kill();mem.m=null;}
+      if(selN&&(!mem.n||mem.n.key!==selN)){ if(mem.n)mem.n.o.kill(); mem.n={key:selN,o:startNature(selN)}; }
+      if(!selN&&mem.n){mem.n.o.kill();mem.n=null;}
+    }else{
+      if(mem.m){mem.m.o.kill();mem.m=null;} if(mem.n){mem.n.o.kill();mem.n=null;}
+    }
+    if(playing&&!active())stop(true);
+    render();
+  }
+  var TIMES=[30,60,0],timerIdx=0;
+  function arm(){
+    clearTimeout(stopAt); stopAt=null;
+    if(playing&&TIMES[timerIdx])stopAt=setTimeout(function(){stop();say('时间到，声音轻轻停了，晚安 🌙');},TIMES[timerIdx]*60000);
+  }
   function play(){
     init(); if(ctx.state==='suspended')ctx.resume();
-    playing=true; nextTime=ctx.currentTime+.25; phraseIdx=0;
-    master.gain.setValueAtTime(0,ctx.currentTime); fade(1,2.5);
-    if(!rainNode)startRain(); loop();
-    if(stopAt)clearTimeout(stopAt);
-    var mins=document.getElementById('timer').classList.contains('on')?30:0;
-    if(mins){stopAt=setTimeout(function(){stop();say('时间到，音乐轻轻停了，晚安 🌙')},mins*60000);}
-    btn.textContent='❚❚'; btn.classList.add('on'); document.body.classList.add('dim');
-    hint.textContent='睡吧睡吧，我亲爱的…';
+    playing=true; mix.gain.setValueAtTime(0,ctx.currentTime); fade(1,2.5);
+    apply(); arm();
   }
-  function stop(){
-    playing=false; clearTimeout(timerId); clearTimeout(stopAt); stopAt=null;
-    if(master)fade(0,2); if(rainNode)rainNode.g.gain.setTargetAtTime(0,ctx.currentTime,.3);
-    setTimeout(function(){if(!playing&&ctx)ctx.suspend()},2600);
-    btn.textContent='▶'; btn.classList.remove('on'); document.body.classList.remove('dim');
-    hint.textContent='轻点一下，就开始啦';
+  function stop(quiet){
+    playing=false; clearTimeout(stopAt); stopAt=null;
+    if(ctx){fade(0,1.6); apply(); setTimeout(function(){if(!playing&&ctx&&ctx.state==='running')ctx.suspend();},1800);}
+    if(!quiet)render();
   }
   btn.onclick=function(){ playing?stop():play(); };
-  document.getElementById('vol').oninput=function(e){vol=e.target.value/100; if(ctx&&playing)fade(1,0);}
-  document.getElementById('vol').onchange=function(){localStorage.setItem('yl_vol',document.getElementById('vol').value);};
-  document.getElementById('rain').onclick=function(){ if(!ctx){init();ctx.resume();startRain();} setRain(!rainOn); };
-  document.getElementById('timer').onclick=function(){
-    var el=document.getElementById('timer'); el.classList.toggle('on');
-    document.getElementById('foot').textContent=el.classList.contains('on')?'到点会自己轻轻停下，你可以安心睡':'不会自动停，记得手动关掉哦';
-    if(playing){clearTimeout(stopAt);stopAt=null; if(el.classList.contains('on')){stopAt=setTimeout(function(){stop();say('时间到，音乐轻轻停了，晚安 🌙')},30*60000);} }
-  };
-  var v=localStorage.getItem('yl_vol'); if(v!==null){document.getElementById('vol').value=v; vol=v/100;}
-  window.__dbg=function(){return {playing:playing,phrase:phraseIdx,ctx:ctx&&ctx.state,vol:vol,rain:rainOn,stopAt:!!stopAt};};
-  window.__dbgStop=stop;
+
+  // 选项按钮
+  ['lullaby','star','moon'].forEach(function(k){
+    var b=document.createElement('button'); b.className='chip'; b.dataset.k=k; b.textContent=TR[k].n;
+    b.onclick=function(){selM=(selM===k?null:k); save(); apply();}; $('mel').appendChild(b);
+  });
+  ['rain','waves','stream'].forEach(function(k){
+    var b=document.createElement('button'); b.className='chip'; b.dataset.k=k; b.textContent=NA[k].n;
+    b.onclick=function(){selN=(selN===k?null:k); save(); apply();}; $('nat').appendChild(b);
+  });
+  $('timer').onclick=function(){timerIdx=(timerIdx+1)%3; save(); arm(); render();
+    say(timerIdx<2?(TIMES[timerIdx]+'分钟后自动停'):'已改为不限时');};
+  $('vol').oninput=function(e){vol=e.target.value/100; if(ctx&&playing)fade(1,0);};
+  $('vol').onchange=function(){try{localStorage.setItem('yl_vol',$('vol').value);}catch(e){}};
+  try{
+    var v=localStorage.getItem('yl_vol'); if(v!==null){$('vol').value=v;vol=v/100;}
+    var s=JSON.parse(localStorage.getItem('yl_sel')||'null'); if(s&&s[0]!==undefined){ if(!s[0]&&!s[1])s[0]='lullaby'; selM=s[0]; selN=s[1]; timerIdx=Math.min(2,+s[2]||0);}
+  }catch(e){}
+  render();
+
+  window.__dbg=function(){return {playing:playing,selM:selM,selN:selN,ctx:ctx&&ctx.state,vol:vol,timerIdx:timerIdx,mel:mem.m&&mem.m.key,nat:mem.n&&mem.n.key};};
+  window.__level=function(){ if(!analyser)return -1; var a=new Float32Array(2048); analyser.getFloatTimeDomainData(a); var p=0; for(var j=0;j<a.length;j++)p=Math.max(p,Math.abs(a[j])); return Math.round(p*1000)/1000; };
+  window.__pick=function(m,n){selM=m;selN=n;apply();};
 })();
 </script>
 </body>
